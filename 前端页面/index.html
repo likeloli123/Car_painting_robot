@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#dfe6e4" />
+    <title>CurveRobot HMI</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="hmi-shell">
+      <header class="hmi-topbar">
+        <div class="brand">CurveRobot</div>
+        <nav class="top-menu" aria-label="主菜单">
+          <button type="button" class="menu-button"><span class="menu-icon person-icon"></span>操作模式</button>
+          <span class="language-chip">▣ <b>cn</b></span>
+          <button type="button" class="menu-button"><span class="menu-icon clock-icon"></span>视图</button>
+          <button type="button" class="menu-button"><span class="menu-icon data-icon"></span>数据</button>
+          <button type="button" class="menu-button"><span class="menu-icon maintenance-icon"></span>维护</button>
+          <button type="button" class="help-button" title="帮助" aria-label="帮助">?</button>
+        </nav>
+        <div class="header-state"><span class="header-dot"></span><span>自动加漆</span></div>
+      </header>
+
+      <div class="hmi-body">
+        <aside class="left-rail" aria-label="功能导航">
+          <button class="rail-button selected"><span class="rail-icon auto-icon">✦</span><span>全自动</span></button>
+          <button class="rail-button"><span class="rail-icon scan-icon">◇</span><span>免扫描运行</span></button>
+          <button class="rail-button"><span class="rail-icon process-icon">〰</span><span>工艺编辑</span></button>
+          <button class="rail-button"><span class="rail-icon manual-icon">⊞</span><span>手动</span></button>
+          <button class="rail-button"><span class="rail-icon snapshot-icon">▧</span><span>库存快照</span></button>
+          <button class="rail-button"><span class="rail-icon preview-icon">▣</span><span>效果预览</span></button>
+          <button class="rail-button"><span class="rail-icon reverse-icon">♧</span><span>逆向模型</span></button>
+          <button class="shutdown-button" type="button"><span>◯</span><small>关机</small></button>
+        </aside>
+
+        <main class="hmi-main">
+          <section class="top-info-row">
+            <div class="live-values"><span><b>执行点:</b> 2</span><span><b>主气压:</b> 6.3bar</span><span><b>枪气压:</b> 0bar</span></div>
+            <div class="live-values second"><span><b>是否持枪:</b> 否</span><span><b>是否有盖:</b> 否</span><span><b>换漆位有盖:</b> 否</span></div>
+            <div class="control-cluster">
+              <button class="hmi-command start-command" id="start-button" type="button" disabled><span class="command-symbol">▶</span><span>启动</span></button>
+              <button class="hmi-command reset-command" id="reset-button" type="button"><span class="command-symbol">↻</span><span>复位</span></button>
+              <button class="hmi-command home-command" id="calibrate-button" type="button"><span class="command-symbol">⌾</span><span>回待机位</span></button>
+            </div>
+            <div class="countdown"><label>当前步结束倒计时</label><div class="countdown-boxes"><span>0</span><span>0</span><i></i><span>0</span><span>0</span></div></div>
+          </section>
+
+          <section class="task-strip"><strong id="task-label">东莞本田</strong><span>20261015082813</span><div class="task-status"><span class="task-dot"></span><span id="system-status-text">执行机器人程序已完成</span><small id="status-code">STANDBY</small></div></section>
+
+          <section class="work-area">
+            <div class="steps-column">
+              <div class="steps-list" id="steps-list">
+                <div>第25步&nbsp; 校验成功&nbsp; [工位1111→发动机罩]</div><div>第24步&nbsp; 校验成功&nbsp; [工位1111→后左]</div><div>第23步&nbsp; 校验成功&nbsp; [工位1111→左前]</div><div>第22步&nbsp; 校验成功&nbsp; [工位1111→右前]</div><div>第21步&nbsp; 校验成功&nbsp; [工位1111→右后]</div><div>第20步&nbsp; 校验成功&nbsp; [工位1111→左后]</div><div>第19步&nbsp; 校验成功&nbsp; [工位1111→车顶]</div>
+              </div>
+              <button class="estop-button" id="stop-button" type="button"><span>EMERGENCY</span><small>紧急停止</small></button>
+            </div>
+
+            <div class="center-stage">
+              <div class="path-grid" id="path-list"><div class="path-placeholder">选择车型后显示喷涂步骤</div></div>
+              <div class="robot-stage" aria-label="机器人和车辆预览"><div class="gantry"><span class="gantry-top"></span><span class="gantry-leg left"></span><span class="gantry-leg right"></span><span class="spray-head"></span></div><div class="car-shape"><span class="car-roof"></span><span class="car-glass"></span><span class="car-body"></span><span class="car-wheel left"></span><span class="car-wheel right"></span></div><span class="stage-crosshair">+</span></div>
+            </div>
+
+            <aside class="process-panel">
+              <div class="model-search"><label for="model-search">车型 / 工艺</label><div class="search-field"><span class="search-icon"></span><input id="model-search" type="search" autocomplete="off" placeholder="输入车型名称或编码" /><button id="clear-search" type="button" aria-label="清空">×</button></div><div class="suggestions" id="suggestions" role="listbox"></div></div>
+              <div class="process-heading"><h2 id="template-title">清漆湿</h2><span class="version-badge" id="template-version">—</span></div>
+              <dl class="process-values"><div><dt>品牌名称</dt><dd id="brand-value">一汽丰田</dd></div><div><dt>车系名称</dt><dd id="series-value">卡罗拉</dd></div><div><dt>车型名称</dt><dd id="vehicle-value">v6.2014-2017</dd></div><div><dt>部件名称</dt><dd>发动机罩、右前翼子板、左前翼子板</dd></div><div><dt>流程名称</dt><dd>板240621.115130</dd></div><div><dt>工艺名称</dt><dd>中湿+湿</dd></div><div><dt>工艺类别</dt><dd>清漆</dd></div><div><dt>工位</dt><dd>1111</dd></div><div><dt>取枪位</dt><dd>2</dd></div><div><dt>轨迹状态</dt><dd class="success-text">多角度校验成功</dd></div><div><dt>开枪时长</dt><dd>109.6 s</dd></div><div><dt>总进度</dt><dd>25 / 25</dd></div></dl>
+            </aside>
+          </section>
+        </main>
+      </div>
+
+      <footer class="hmi-footer"><span>一汽丰田　卡罗拉　v6.2014-2017　发动机罩、右前翼子板、左前翼子板　板240621.1151...</span><strong>[自动加漆] [V21A] [柔性自适应]</strong><span class="footer-icons">✓　⌾　◌　3D　⌁</span></footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-mark">✓</span><span id="toast-message"></span></div>
+    <script src="./config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "model_code": "WJ_1",
+  "model_name": "问界1",
+  "version": "1.0",
+  "model_file": "vehicle.fbx",
+  "paths": [
+    {
+      "path_code": "left_front_door",
+      "name": "左前门",
+      "program_file": "left-front-door/program.json",
+      "door_samples_file": "left-front-door/door_samples.json",
+      "planning_summary_file": "left-front-door/planning_summary.json",
+      "summary": {
+        "schema_version": "1.0",
+        "mode": "robot_fk_replay",
+        "frame": "model_y",
+        "sample_rate_hz": 72
+      }
+    },
+    {
+      "path_code": "right_front_door",
+      "name": "右前门",
+      "program_file": "right-front-door/program.json"
+    },
+    {
+      "path_code": "hood",
+      "name": "机盖",
+      "program_file": "hood/program.json"
+    }
+  ],
+  "metadata": {
+    "source": "factory-seed"
+  }
+}
